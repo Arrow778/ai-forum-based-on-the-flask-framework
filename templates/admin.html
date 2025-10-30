@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理员页面</title>
+    <link href="../static/css/bootstrap.css" rel="stylesheet" />
+    <link href="../static/css/my.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../static/css/all.min.css" />
+  </head>
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --accent-color: #e74c3c;
+      --light-bg: #f8f9fa;
+      --dark-bg: #343a40;
+      --success-color: #2ecc71;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: var(--secondary-color) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: white !important;
+      font-size: 1.5rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin-top: 2rem;
+    }
+
+    h1 {
+      color: var(--secondary-color);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    h1:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    h2 {
+      color: var(--secondary-color);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .card-section {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .list-group-item {
+      border: none;
+      border-left: 4px solid var(--primary-color);
+      margin-bottom: 1rem;
+      border-radius: 5px !important;
+      transition: all 0.3s ease;
+      padding: 1.25rem;
+    }
+
+    .list-group-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      background-color: #f8f9fa !important;
+    }
+
+    .article-title {
+      color: var(--secondary-color);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .article-title:hover {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .text-muted {
+      color: #6c757d !important;
+    }
+
+    .btn-danger {
+      background-color: var(--accent-color);
+      border: none;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.875rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+      background-color: #c0392b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+    }
+
+    .pagination .page-item.active .page-link {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .pagination .page-link {
+      color: var(--secondary-color);
+      border: none;
+      margin: 0 3px;
+      border-radius: 5px !important;
+    }
+
+    .pagination .page-link:hover {
+      background-color: #e9ecef;
+      color: var(--primary-color);
+    }
+
+    .welcome-message {
+      background: linear-gradient(135deg, #3498db, #2c3e50);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-message p {
+      margin-bottom: 0;
+      opacity: 0.9;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      border-top: 3px solid var(--primary-color);
+    }
+
+    .stats-card h3 {
+      color: var(--secondary-color);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats-card p {
+      color: #6c757d;
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .stats-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .card-section {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-shield-alt me-2"></i>管理员控制台
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto head-ul">
+            <li class="nav-item">
+              <a class="nav-link" href="/index">
+                <i class="fas fa-bookmark"></i> 主页
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">
+                <i class="fas fa-sign-out-alt me-1"></i>退出
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="welcome-message">
+        <h1><i class="fas fa-user-shield me-2"></i>管理员控制台</h1>
+        <p>欢迎回来，您可以在这里管理所有文章和用户。</p>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="stats-card">
+            <h3>文章总数</h3>
+            <p class="stats-number" id="total-articles">...</p>
+            <p><i class="fas fa-file-alt me-2"></i>所有发布的文章</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="stats-card">
+            <h3>用户总数</h3>
+            <p class="stats-number" id="total-users">...</p>
+            <p><i class="fas fa-users me-2"></i>所有注册用户</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card-section">
+            <h2><i class="fas fa-newspaper me-2"></i>文章管理</h2>
+            <ul class="list-group" id="article-list"></ul>
+            <nav aria-label="Page navigation" class="mt-3">
+              <ul
+                class="pagination justify-content-center"
+                id="article-pagination"
+              ></ul>
+            </nav>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card-section">
+            <h2><i class="fas fa-users-cog me-2"></i>用户管理</h2>
+            <ul class="list-group" id="users-list"></ul>
+            <nav aria-label="Page navigation" class="mt-3">
+              <ul
+                class="pagination justify-content-center"
+                id="user-pagination"
+              ></ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include './footer.html' %}
+
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 全局变量，用于存储从URL获取的当前页码
+      let currentArticlePage = 1;
+      let currentUserPage = 1;
+
+      /**
+       * 页面加载完成后，从URL读取页码并加载数据
+       */
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        currentArticlePage = parseInt(params.get("article_current_page")) || 1;
+        currentUserPage = parseInt(params.get("user_current_page")) || 1;
+
+        loadAdminData(currentArticlePage, currentUserPage);
+      });
+
+      /**
+       * 主数据加载函数
+       * @param {number} articlePage - 要加载的文章页码
+       * @param {number} userPage - 要加载的用户页码
+       */
+
+      function loadAdminData(articlePage, userPage, url = "") {
+        // 设置加载中提示
+        document.getElementById("article-list").innerHTML =
+          '<p class="text-center text-muted">正在加载文章...</p>';
+        document.getElementById("users-list").innerHTML =
+          '<p class="text-center text-muted">正在加载用户...</p>';
+
+        let urlx =
+          url === ""
+            ? `/api/admin/data?article_page=${articlePage}&user_page=${userPage}`
+            : url;
+        fetch(urlx)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then((data) => {
+            if (data.status === 200) {
+              console.log(data);
+              // 更新全局页码为后端返回的值（确保渲染与全局一致）
+              currentArticlePage = data.data.articles.page || articlePage;
+              currentUserPage = data.data.users.page || userPage;
+
+              // 同步浏览器地址栏的 query（不触发页面刷新）
+              const newUrl = `/admin?article_current_page=${currentArticlePage}&user_current_page=${currentUserPage}`;
+              window.history.replaceState(null, "", newUrl);
+
+              // 1. 渲染统计数据
+              renderStats(data.data.articleCount, data.data.userCount);
+
+              // 2. 渲染文章列表
+              renderArticles(data.data.articles.items);
+              renderPagination(
+                "article-pagination",
+                data.data.articles.page,
+                data.data.articles.pages,
+                "article_current_page"
+              );
+
+              // 3. 渲染用户列表
+              renderUsers(data.data.users.items);
+              renderPagination(
+                "user-pagination",
+                data.data.users.page,
+                data.data.users.pages,
+                "user_current_page"
+              );
+            } else {
+              showAlert(data.message || "加载数据失败", "danger");
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching admin data:", error);
+            showAlert("加载数据时发生网络错误", "danger");
+            document.getElementById("article-list").innerHTML =
+              '<p class="text-danger text-center">文章加载失败。</p>';
+            document.getElementById("users-list").innerHTML =
+              '<p class="text-danger text-center">用户加载失败。</p>';
+          });
+      }
+      /**
+       * 渲染统计卡片
+       * @param {number} articleCount - 文章总数
+       * @param {number} userCount - 用户总数
+       */
+      function renderStats(articleCount, userCount) {
+        document.getElementById("total-articles").textContent = articleCount;
+        document.getElementById("total-users").textContent = userCount;
+      }
+
+      /**
+       * 渲染文章列表
+       * @param {Array} articles - 文章对象数组
+       */
+      function renderArticles(articles) {
+        const list = document.getElementById("article-list");
+        if (!articles || articles.length === 0) {
+          list.innerHTML = "<p class='text-center text-muted'>暂无文章</p>";
+          return;
+        }
+
+        let html = "";
+        articles.forEach((article) => {
+          const title = escapeHTML(article.title);
+          const username = escapeHTML(article.username);
+
+          html += `
+            <li class="list-group-item">
+              <div class="d-flex align-items-start">
+                <div class="user-avatar">${escapeHTML(
+                  article.title[0] || "?"
+                )}</div>
+                <div class="flex-grow-1">
+                  <h4>
+                    <a
+                      class="article-title"
+                      href="#"
+                      onclick="admin_mofidy('${article.id}')"
+                    >${title}</a>
+                  </h4>
+                  <p class="text-muted mb-2">
+                    <i class="far fa-user me-1"></i>${username} -
+                    <i class="far fa-clock me-1"></i>${article.date}
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-2">
+                <a
+                  class="btn btn-primary me-2"
+                  href="/admin/modify_content?id=${article.id}"
+                >
+                  <i class="fas fa-eye me-1"></i>修改
+                </a>
+                <a
+                  href="#"
+                  class="btn btn-danger"
+                  onclick="deleteArticle('${title.replace(/'/g, "\\'")}', '${
+            article.id
+          }')"
+                >
+                  <i class="fas fa-trash-alt me-1"></i>删除
+                </a>
+              </div>
+            </li>
+          `;
+        });
+        list.innerHTML = html;
+      }
+
+      /**
+       * 渲染用户列表
+       * @param {Array} users - 用户对象数组
+       */
+      function renderUsers(users) {
+        const list = document.getElementById("users-list");
+        if (!users || users.length === 0) {
+          list.innerHTML = "<p class='text-center text-muted'>暂无用户</p>";
+          return;
+        }
+
+        let html = "";
+        users.forEach((user) => {
+          const nickName = escapeHTML(user.nick_name);
+          const username = escapeHTML(user.username);
+
+          html += `
+            <li class="list-group-item">
+              <div class="d-flex align-items-center">
+                <div class="user-avatar">${escapeHTML(
+                  user.nick_name[0] || "?"
+                )}</div>
+                <div>
+                  <h5 class="mb-1">${nickName}</h5>
+                  <p class="text-muted mb-0">
+                    <i class="fas fa-id-card me-1"></i>${username}
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-2">
+                <button
+                  type="button"
+                  class="btn btn-primary me-2"
+                  onclick="window.location.assign('/admin_modify_user?id=${
+                    user.id
+                  }')"
+                >
+                  <i class="fas fa-eye me-1"></i>操作
+                </button>
+                <a
+                  href="#"
+                  class="btn btn-danger"
+                  onclick="deleteUserById('${username.replace(
+                    /'/g,
+                    "\\'"
+                  )}', '${user.id}')"
+                >
+                  <i class="fas fa-trash-alt me-1"></i>删除
+                </a>
+              </div>
+            </li>
+          `;
+        });
+        list.innerHTML = html;
+      }
+
+      /**
+       * 渲染分页导航
+       * @param {string} containerId - 分页ul的ID
+       * @param {number} currentPage - 当前页码
+       * @param {number} totalPages - 总页数
+       * @param {string} pageParamName - URL中的页码参数名 (e.g., 'article_current_page')
+       */
+      function renderPagination(
+        containerId,
+        currentPage,
+        totalPages,
+        pageParamName
+      ) {
+        const container = document.getElementById(containerId);
+        let html = "";
+
+        for (let page_num = 1; page_num <= totalPages; page_num++) {
+          const isActive = page_num === currentPage;
+          const activeClass = isActive ? "active" : "";
+
+          // 构建分页链接，保留另一个分页的当前页码
+          let urlx = "";
+          let otherPageParam = "";
+          if (pageParamName === "article_current_page") {
+            // otherPageParam = `user_current_page=${currentUserPage}`;
+            urlx = `/api/admin/data?article_page=${page_num}&user_page=${currentUserPage}`;
+          } else {
+            // otherPageParam = `article_page=${currentArticlePage}`;
+            urlx = `/api/admin/data?article_page=${currentArticlePage}&user_page=${page_num}`;
+          }
+          console.log(`renderPagination otherPageParam => ${otherPageParam}`);
+          html += `
+            <li class="page-item ${activeClass}">
+              <button
+                class="page-link"
+                onclick="loadPage('${urlx}')"
+              >${page_num}</button>
+            </li>
+          `;
+        }
+        container.innerHTML = html;
+      }
+      // 将分页点击的 URL 解析为页码并调用 loadAdminData（不再传入固定的1）
+      async function loadPage(urlx) {
+        console.log("loadPage ->", urlx);
+        const query = urlx.split("?")[1] || "";
+        const params = new URLSearchParams(query);
+        const a = parseInt(params.get("article_page")) || currentArticlePage;
+        const u = parseInt(params.get("user_page")) || currentUserPage;
+        loadAdminData(a, u, urlx);
+      }
+
+      /**
+       * 删除文章
+       */
+      function deleteArticle(title, id) {
+        if (confirm(`确定要删除文章 "${title}" 吗？⚠️ 该操作不可撤销！`)) {
+          fetch(`/admin/delete_article?id=${id}&title=${title}`, {
+            method: "GET",
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.status === 200) {
+                showAlert(`文章 "${title}" 已成功删除`, "success");
+                // 刷新页面，并转到文章第1页
+                window.location.assign(
+                  `/admin?user_current_page=${currentUserPage}&article_current_page=1`
+                );
+              } else {
+                showAlert(`删除失败: ${data.message || "未知错误"}`, "danger");
+              }
+            })
+            .catch((error) => {
+              showAlert("删除过程中发生错误", "danger");
+              console.error("删除错误:", error);
+            });
+        }
+      }
+
+      /**
+       * 删除用户
+       */
+      function deleteUserById(username, id) {
+        if (
+          confirm(
+            `确定要删除用户 "${username}" 吗？该用户的所有文章也将被删除！`
+          )
+        ) {
+          fetch(`admin/deleteUserById`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              username: username,
+              id: id,
+            }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.status === 200) {
+                showAlert(`用户 "${username}" 已成功删除`, "success");
+                // 刷新页面，并转到用户第1页
+                window.location.assign(
+                  `/admin?user_current_page=1&article_current_page=${currentArticlePage}`
+                );
+              } else {
+                showAlert(`删除失败: ${data.message || "未知错误"}`, "danger");
+              }
+            })
+            .catch((error) => {
+              showAlert("删除过程中发生错误", "danger");
+              console.error("删除错误:", error);
+            });
+        }
+      }
+
+      /**
+       * 显示一个浮动提示框
+       * @param {string} message - 提示信息
+       * @param {string} type - 提示类型 (e.g., 'success', 'danger')
+       */
+      function showAlert(message, type) {
+        const alert = document.createElement("div");
+        alert.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        alert.style.top = "20px";
+        alert.style.right = "20px";
+        alert.style.zIndex = "9999";
+        alert.style.minWidth = "300px";
+        alert.role = "alert";
+
+        alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+
+        document.body.appendChild(alert);
+
+        // 自动消失
+        setTimeout(() => {
+          alert.classList.remove("show");
+          setTimeout(() => alert.remove(), 150);
+        }, 3000);
+      }
+
+      /**
+       * 跳转到文章修改页面
+       */
+      function admin_mofidy(id) {
+        const fullpath = `/admin/modify_content?id=${id}`;
+        window.location.assign(fullpath);
+      }
+
+      /**
+       * 简单的HTML转义函数，防止XSS
+       */
+      function escapeHTML(str) {
+        if (typeof str !== "string") return "";
+        return str.replace(/[&<>"']/g, function (m) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[m];
+        });
+      }
+    </script>
+  </body>
+</html>
